@@ -1,0 +1,164 @@
+<!-- Summary Content -->
+<div id="content-summary">
+    <!-- Header Section -->
+    <div class="mb-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-purple-500/20 bg-purple-500/5 text-xs text-purple-400 font-medium mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-purple-500 animate-ping"></span>
+            Portfolio Alpha v3.0
+        </div>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tighter text-white leading-tight mb-2">
+            Investment <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-400">Intelligence</span>
+        </h2>
+        <p class="text-gray-400 text-lg">전체 시장 현황 및 포트폴리오 성과 요약</p>
+    </div>
+
+    <!-- Hero Card: KR Portfolio Performance -->
+    <section class="mb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- KR VCP Cumulative Return -->
+            <div class="relative overflow-hidden group">
+                <div class="absolute inset-0 bg-gradient-to-br from-rose-600/20 via-amber-600/10 to-transparent blur-3xl rounded-3xl -z-10 group-hover:from-rose-600/30 transition-all duration-700"></div>
+                <div class="bg-[#1c1c1e]/80 backdrop-blur-xl rounded-3xl p-6 border border-white/10 relative overflow-hidden h-full">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-sm font-bold text-rose-400 uppercase tracking-widest mb-1">🇰🇷 KR VCP Alpha</h3>
+                            <p class="text-xs text-gray-400">₩1,000,000 per stock</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs text-mono text-rose-400 font-bold" id="kr-summary-generated-at">Live</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center md:items-start py-2">
+                        <h1 class="text-5xl md:text-6xl font-black text-white tracking-tighter mb-2" id="kr-summary-total-return">--%</h1>
+                        <div class="flex items-center gap-3 justify-center md:justify-start">
+                            <p class="text-gray-400 font-mono text-sm" id="kr-summary-value-change">Cumulative Return</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Placeholder for US -->
+            <div class="relative overflow-hidden group">
+                <div class="absolute inset-0 bg-gradient-to-br from-purple-600/20 via-indigo-600/10 to-transparent blur-3xl rounded-3xl -z-10 group-hover:from-purple-600/30 transition-all duration-700"></div>
+                <div class="bg-[#1c1c1e]/80 backdrop-blur-xl rounded-3xl p-6 border border-white/10 relative overflow-hidden h-full">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-sm font-bold text-purple-400 uppercase tracking-widest mb-1">🇺🇸 US Alpha</h3>
+                            <p class="text-xs text-gray-400">$1,000 per stock</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center md:items-start py-2">
+                        <h1 class="text-5xl md:text-6xl font-black text-gray-600 tracking-tighter mb-2">Coming Soon</h1>
+                        <p class="text-gray-500 text-sm">US Market 모듈 준비 중</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Gate Summary Section -->
+    <section class="mb-8">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2">
+                Market Health Index
+            </h3>
+        </div>
+        <div id="summary-gate-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- KR Gate Card -->
+            <div class="p-6 rounded-2xl bg-[#1c1c1e] border border-white/10 hover:border-rose-500/30 transition-all duration-300 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity text-rose-500">
+                    <i class="fas fa-chart-line text-3xl"></i>
+                </div>
+                <div class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-3">KR Market Gate</div>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p id="summary-kr-score" class="text-4xl font-black text-white">--</p>
+                        <p class="text-[9px] text-gray-500 mt-1 uppercase">Score (0-100)</p>
+                    </div>
+                    <div class="flex flex-col items-end gap-2">
+                        <span id="summary-kr-label" class="px-3 py-1 rounded-full text-[10px] font-bold bg-white/5 border border-white/10">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- US Gate Card (Placeholder) -->
+            <div class="p-6 rounded-2xl bg-[#1c1c1e] border border-white/10 hover:border-blue-500/30 transition-all duration-300 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity text-blue-500">
+                    <i class="fas fa-flag-usa text-3xl"></i>
+                </div>
+                <div class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-3">US Market Gate</div>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p id="summary-us-score" class="text-4xl font-black text-gray-600">--</p>
+                        <p class="text-[9px] text-gray-500 mt-1 uppercase">Coming Soon</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crypto Gate Card (Placeholder) -->
+            <div class="p-6 rounded-2xl bg-[#1c1c1e] border border-white/10 hover:border-amber-500/30 transition-all duration-300 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity text-amber-500">
+                    <i class="fab fa-bitcoin text-3xl"></i>
+                </div>
+                <div class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-3">Crypto Market Gate</div>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p id="summary-crypto-score" class="text-4xl font-black text-gray-600">--</p>
+                        <p class="text-[9px] text-gray-500 mt-1 uppercase">Coming Soon</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Performance Section -->
+    <section class="mb-8">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2">
+                Portfolio Performance Tracker
+            </h3>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- KR Portfolio Card -->
+            <div class="rounded-2xl bg-[#1c1c1e] border border-white/10 overflow-hidden">
+                <div class="p-4 border-b border-white/5 flex justify-between items-center bg-gradient-to-r from-rose-600/10 to-transparent">
+                    <h4 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="w-1 h-5 bg-rose-500 rounded-full"></span>
+                        🇰🇷 KR Market
+                    </h4>
+                    <span class="text-[10px] text-rose-400 font-mono uppercase" id="kr-perf-updated">Live</span>
+                </div>
+                <div class="p-5">
+                    <div class="grid grid-cols-3 gap-4 mb-4">
+                        <div class="text-center">
+                            <p class="text-3xl font-black text-green-400" id="kr-perf-winrate">--%</p>
+                            <p class="text-[10px] text-gray-500 uppercase">Win Rate</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-black text-white" id="kr-perf-return">--%</p>
+                            <p class="text-[10px] text-gray-500 uppercase">Avg Return</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-black text-rose-400" id="kr-perf-picks">--</p>
+                            <p class="text-[10px] text-gray-500 uppercase">Total Picks</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- US Portfolio Card (Placeholder) -->
+            <div class="rounded-2xl bg-[#1c1c1e] border border-white/10 overflow-hidden">
+                <div class="p-4 border-b border-white/5 flex justify-between items-center bg-gradient-to-r from-blue-600/10 to-transparent">
+                    <h4 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="w-1 h-5 bg-blue-500 rounded-full"></span>
+                        🇺🇸 US Market
+                    </h4>
+                </div>
+                <div class="p-5 flex items-center justify-center h-32">
+                    <p class="text-gray-500 text-sm">Coming Soon</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

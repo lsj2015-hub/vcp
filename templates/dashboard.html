@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KR Market AI Dashboard</title>
+    
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Charts -->
+    <script src="https://unpkg.com/lightweight-charts@3.8.0/dist/lightweight-charts.standalone.production.js"></script>
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-page: #000000;
+            --bg-surface: #1c1c1e;
+            --bg-surface-hover: #2c2c2e;
+            --bg-glass: rgba(28, 28, 30, 0.75);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-primary: #f5f5f7;
+            --text-secondary: #86868b;
+            --text-tertiary: #6e6e73;
+            --accent: #2997ff;
+            --status-success: #30d158;
+            --status-error: #ff453a;
+            --status-warning: #ff9f0a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-size: 14px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .apple-glass {
+            background-color: rgba(28, 28, 30, 0.65);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 10px rgba(16, 185, 129, 0.1); }
+            50% { box-shadow: 0 0 25px rgba(16, 185, 129, 0.3); }
+            100% { box-shadow: 0 0 10px rgba(16, 185, 129, 0.1); }
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-black min-h-screen flex">
+    <!-- Sidebar -->
+    <aside id="main-sidebar" class="w-64 apple-glass flex flex-col h-screen shrink-0 fixed left-0 top-0 z-50">
+        <!-- Logo -->
+        <div class="h-16 flex items-center gap-3 px-4 border-b border-white/5">
+            <i class="fas fa-chart-line text-2xl text-rose-500"></i>
+            <span id="brand-text" class="font-black text-xl text-white tracking-tight">Quantix</span>
+        </div>
+        
+        <!-- Navigation -->
+        <nav class="flex-1 py-4 px-3 space-y-1 overflow-y-auto custom-scrollbar">
+            <a href="#" onclick="switchMarketTab(this, 'Portfolio Summary')" class="nav-item active text-white">
+                <i class="fas fa-th-large w-5 text-center"></i>
+                <span class="nav-text">Summary</span>
+            </a>
+            <a href="#" onclick="switchMarketTab(this, 'KR Market')" class="nav-item text-gray-400">
+                <i class="fas fa-won-sign w-5 text-center"></i>
+                <span class="nav-text">KR Market</span>
+            </a>
+        </nav>
+        
+        <!-- Profile -->
+        <div class="p-4 border-t border-white/5">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-rose-500 to-amber-500 flex items-center justify-center text-white text-xs font-bold">P</div>
+                <span class="nav-text text-xs font-bold text-white">Pro User</span>
+            </div>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="flex-1 ml-64 min-h-screen">
+        <!-- Top Bar -->
+        <header class="h-16 flex items-center justify-between px-6 border-b border-white/5 sticky top-0 bg-black/80 backdrop-blur-xl z-40">
+            <div class="flex items-center gap-4">
+                <button onclick="toggleSidebar()" class="p-2 rounded-lg hover:bg-white/5 text-gray-400">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="main-header-title" class="text-lg font-bold text-white">Portfolio Summary</h1>
+            </div>
+            <div class="flex items-center gap-3">
+                <span id="header-time" class="text-xs text-gray-500 font-mono"></span>
+            </div>
+        </header>
+        
+        <!-- Content Area -->
+        <div class="p-6 custom-scrollbar overflow-y-auto" style="height: calc(100vh - 64px);">
+            
+            <!-- Summary Content -->
+            {% include 'partials/_summary.html' %}
+            
+            <!-- KR Market Content -->
+            {% include 'partials/_kr_market.html' %}
+            
+        </div>
+    </main>
+    
+    <!-- AI Detail Modal -->
+    <div id="kr-ai-detail-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+        <div class="bg-[#1c1c1e] rounded-2xl border border-white/10 w-full max-w-2xl max-h-[80vh] overflow-hidden">
+            <div class="p-4 border-b border-white/5 flex justify-between items-center">
+                <h3 id="kr-ai-detail-title" class="text-lg font-bold text-white"></h3>
+                <button onclick="closeKrAiDetailModal()" class="p-2 rounded-lg hover:bg-white/10 text-gray-400">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="kr-ai-detail-body" class="p-4 overflow-y-auto max-h-[60vh] custom-scrollbar">
+            </div>
+        </div>
+    </div>
+
+<script>
+// ============================================================================
+// Global Variables
+// ============================================================================
+let krChart = null;
+let krCandleSeries = null;
+let krChartPeriod = '1y';
+let currentKrChartPick = null;
+let krAiAnalysisData = null;
+
+// ============================================================================
+// Tab Navigation
+// ============================================================================
+function switchMarketTab(element, tabName) {
+    const contentSections = ['content-summary', 'content-kr-market'];
+    contentSections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+    });
+    
+    let contentId = '';
+    if (tabName.includes('Summary')) contentId = 'content-summary';
+    else if (tabName.includes('KR')) contentId = 'content-kr-market';
+    
+    const targetEl = document.getElementById(contentId);
+    if (targetEl) targetEl.classList.remove('hidden');
+    
+    document.getElementById('main-header-title').textContent = tabName;
+    
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('active', 'text-white');
+        item.classList.add('text-gray-400');
+    });
+    if (element) {
+        element.classList.add('active', 'text-white');
+        element.classList.remove('text-gray-400');
+    }
+    
+    if (tabName.includes('KR')) {
+        fetchKrSignalsForDashboard();
+    } else if (tabName.includes('Summary')) {
+        loadSummaryData();
+    }
+}
+
+function toggleSidebar() {
+    const sidebar = document.getElementById('main-sidebar');
+    const main = document.querySelector('main');
+    const brandText = document.getElementById('brand-text');
+    const navTexts = document.querySelectorAll('.nav-text');
+    
+    sidebar.classList.toggle('w-64');
+    sidebar.classList.toggle('w-16');
+    main.classList.toggle('ml-64');
+    main.classList.toggle('ml-16');
+    
+    if (sidebar.classList.contains('w-16')) {
+        if (brandText) brandText.classList.add('hidden');
+        navTexts.forEach(el => el.classList.add('hidden'));
+    } else {
+        if (brandText) brandText.classList.remove('hidden');
+        navTexts.forEach(el => el.classList.remove('hidden'));
+    }
+}
+
+// ============================================================================
+// Summary Data
+// ============================================================================
+async function loadSummaryData() {
+    try {
+        // Load KR cumulative return
+        const krRes = await fetch('/api/kr/cumulative-return');
+        const krData = await krRes.json();
+        
+        const krReturnEl = document.getElementById('kr-summary-total-return');
+        if (krReturnEl && krData.cumulative_return !== undefined) {
+            const ret = krData.cumulative_return;
+            krReturnEl.textContent = `${ret >= 0 ? '+' : ''}${ret.toFixed(1)}%`;
+            krReturnEl.className = `text-5xl md:text-6xl font-black tracking-tighter mb-2 ${ret >= 0 ? 'text-green-400' : 'text-red-400'}`;
+        }
+        
+        // Load KR Market Gate
+        const gateRes = await fetch('/api/kr/market-gate');
+        const gateData = await gateRes.json();
+        
+        const krScoreEl = document.getElementById('summary-kr-score');
+        const krLabelEl = document.getElementById('summary-kr-label');
+        
+        if (krScoreEl) krScoreEl.textContent = gateData.gate_score || '--';
+        if (krLabelEl) {
+            const gate = gateData.status || 'YELLOW';
+            let labelText = 'Neutral';
+            let labelClass = 'text-yellow-400 border-yellow-500/30 bg-yellow-500/10';
+            
+            if (gate === 'GREEN') {
+                labelText = 'Bullish';
+                labelClass = 'text-green-400 border-green-500/30 bg-green-500/10';
+            } else if (gate === 'RED') {
+                labelText = 'Bearish';
+                labelClass = 'text-red-400 border-red-500/30 bg-red-500/10';
+            }
+            
+            krLabelEl.textContent = labelText;
+            krLabelEl.className = `px-3 py-1 rounded-full text-[10px] font-bold border ${labelClass}`;
+        }
+        
+        // Load KR Performance
+        const perfRes = await fetch('/api/kr/performance');
+        const perfData = await perfRes.json();
+        
+        const krWinrateEl = document.getElementById('kr-perf-winrate');
+        const krReturnAvgEl = document.getElementById('kr-perf-return');
+        const krPicksEl = document.getElementById('kr-perf-picks');
+        
+        if (krWinrateEl) krWinrateEl.textContent = `${perfData.win_rate || 0}%`;
+        if (krReturnAvgEl) krReturnAvgEl.textContent = `${perfData.avg_return || 0}%`;
+        if (krPicksEl) krPicksEl.textContent = perfData.total_signals || 0;
+        
+    } catch (e) {
+        console.error('Summary load error:', e);
+    }
+}
+
+// ============================================================================
+// KR Market Functions
+// ============================================================================
+async function fetchKrSignalsForDashboard() {
+    const countEl = document.getElementById('kr-dash-count');
+    const tableBody = document.getElementById('kr-dashboard-signal-list');
+    const lastUpdatedEl = document.getElementById('kr-dash-last-updated');
+    const refreshIcon = document.getElementById('kr-dash-refresh-icon');
+    
+    if (refreshIcon) refreshIcon.classList.add('animate-spin');
+    
+    try {
+        const response = await fetch('/api/kr/signals');
+        const data = await response.json();
+        
+        if (data.error) {
+            if (tableBody) tableBody.innerHTML = `<tr><td colspan="11" class="p-6 text-center text-red-400">${data.error}</td></tr>`;
+            return;
+        }
+        
+        updateMarketGate();
+        
+        const signals = data.signals || [];
+        if (countEl) countEl.textContent = signals.length;
+        if (lastUpdatedEl) lastUpdatedEl.textContent = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+        
+        if (tableBody) {
+            if (signals.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="11" class="p-6 text-center text-gray-500">오늘 시그널이 없습니다.</td></tr>';
+            } else {
+                tableBody.innerHTML = signals.map((sig, idx) => `
+                    <tr class="hover:bg-white/5 transition-colors cursor-pointer" 
+                        onclick='loadKrStockChart(${JSON.stringify(sig).replace(/'/g, "&#39;")}, ${idx})'
+                        style="animation: fadeIn 0.3s ease ${idx * 0.05}s both;"
+                        data-kr-idx="${idx}">
+                        <td class="p-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-white font-bold">${sig.ticker}</span>
+                                ${sig.market ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${sig.market === 'KOSPI' ? 'bg-blue-500/20 text-blue-400' : 'bg-pink-500/20 text-pink-400'}">${sig.market}</span>` : ''}
+                            </div>
+                            <span class="text-xs text-gray-500">${sig.name || ''}</span>
+                        </td>
+                        <td class="p-3 text-gray-400 text-xs">${sig.signal_date || '-'}</td>
+                        <td class="p-3 text-right font-mono text-xs ${sig.foreign_5d > 0 ? 'text-green-400' : 'text-red-400'}">${sig.foreign_5d ? sig.foreign_5d.toLocaleString() : '-'}</td>
+                        <td class="p-3 text-right font-mono text-xs ${sig.inst_5d > 0 ? 'text-green-400' : 'text-red-400'}">${sig.inst_5d ? sig.inst_5d.toLocaleString() : '-'}</td>
+                        <td class="p-3 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30">${sig.score || '-'}</span></td>
+                        <td class="p-3 text-center font-mono text-xs ${sig.contraction_ratio && sig.contraction_ratio <= 0.6 ? 'text-emerald-400' : 'text-purple-400'}">${sig.contraction_ratio ? sig.contraction_ratio.toFixed(2) : '-'}</td>
+                        <td class="p-3 text-right font-mono text-xs text-gray-400">₩${sig.entry_price ? sig.entry_price.toLocaleString() : '-'}</td>
+                        <td class="p-3 text-right font-mono text-xs text-white">₩${sig.current_price ? sig.current_price.toLocaleString() : '-'}</td>
+                        <td class="p-3 text-right font-mono text-xs font-bold ${sig.return_pct >= 0 ? 'text-green-400' : 'text-red-400'}">${sig.return_pct !== undefined ? (sig.return_pct >= 0 ? '+' : '') + sig.return_pct.toFixed(1) + '%' : '-'}</td>
+                        <td class="p-3 text-center" id="gpt-${sig.ticker}"><span class="text-gray-500 text-[10px]"><i class="fas fa-spinner fa-spin"></i></span></td>
+                        <td class="p-3 text-center" id="gemini-${sig.ticker}"><span class="text-gray-500 text-[10px]"><i class="fas fa-spinner fa-spin"></i></span></td>
+                    </tr>
+                `).join('');
+                
+                loadKrAiAnalysis();
+            }
+        }
+    } catch (err) {
+        console.error('KR signals fetch error:', err);
+        if (tableBody) tableBody.innerHTML = '<tr><td colspan="11" class="p-6 text-center text-red-400">시그널 로딩 실패</td></tr>';
+    } finally {
+        if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+    }
+}
+
+async function loadKrAiAnalysis() {
+    try {
+        const res = await fetch('/api/kr/ai-analysis');
+        const data = await res.json();
+        
+        if (data.error) {
+            console.log('AI Analysis error:', data.error);
+            return;
+        }
+        
+        krAiAnalysisData = data;
+        
+        const summaryEl = document.getElementById('kr-ai-summary');
+        if (summaryEl && summaryEl.innerHTML.includes('AI 분석 준비 중')) {
+            summaryEl.innerHTML = '<div class="text-emerald-400"><i class="fas fa-check-circle mr-2"></i>AI 분석 완료! 종목을 클릭하세요.</div>';
+        }
+        
+        const signals = data.signals || [];
+        
+        function actionBadge(rec) {
+            if (!rec || !rec.action) return '<span class="text-gray-500 text-[10px]">-</span>';
+            
+            const action = rec.action.toUpperCase();
+            let bgClass, textClass, icon;
+            
+            if (action === 'BUY') {
+                bgClass = 'bg-green-500/20';
+                textClass = 'text-green-400';
+                icon = '▲';
+            } else if (action === 'SELL') {
+                bgClass = 'bg-red-500/20';
+                textClass = 'text-red-400';
+                icon = '▼';
+            } else {
+                bgClass = 'bg-yellow-500/20';
+                textClass = 'text-yellow-400';
+                icon = '■';
+            }
+            
+            const label = action === 'BUY' ? '매수' : action === 'SELL' ? '매도' : '관망';
+            return `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${bgClass} ${textClass} border border-current/30">${icon} ${label}</span>`;
+        }
+        
+        signals.forEach(sig => {
+            const gptCell = document.getElementById(`gpt-${sig.ticker}`);
+            const geminiCell = document.getElementById(`gemini-${sig.ticker}`);
+            
+            if (gptCell) gptCell.innerHTML = actionBadge(sig.gpt_recommendation);
+            if (geminiCell) geminiCell.innerHTML = actionBadge(sig.gemini_recommendation);
+        });
+        
+    } catch (e) {
+        console.log('KR AI Analysis load failed:', e);
+    }
+}
+
+async function loadKrStockChart(sig, idx) {
+    currentKrChartPick = sig;
+    const ticker = sig.ticker;
+    const name = sig.name || ticker;
+    
+    document.getElementById('kr-chart-ticker').textContent = `${name} (${ticker})`;
+    document.getElementById('kr-chart-info').textContent = sig.market || '';
+    
+    document.querySelectorAll('#kr-dashboard-signal-list tr').forEach((row, i) => {
+        row.classList.toggle('bg-white/10', i === idx);
+    });
+    
+    loadKrAISummary(ticker);
+    
+    const container = document.getElementById('kr-stock-chart');
+    container.innerHTML = '<div class="text-gray-500 text-xs flex items-center justify-center h-full"><i class="fas fa-spinner fa-spin mr-1"></i> 차트 로딩중...</div>';
+    
+    try {
+        const res = await fetch(`/api/kr/stock-chart/${ticker}?period=${krChartPeriod}`);
+        const data = await res.json();
+        
+        if (data.error || !data.data || data.data.length === 0) {
+            container.innerHTML = '<div class="text-red-400 text-xs flex items-center justify-center h-full">차트 데이터 없음</div>';
+            return;
+        }
+        
+        container.innerHTML = '';
+        
+        krChart = LightweightCharts.createChart(container, {
+            width: container.clientWidth,
+            height: 300,
+            layout: {
+                background: { type: 'solid', color: '#1c1c1e' },
+                textColor: '#9ca3af',
+            },
+            grid: {
+                vertLines: { color: 'rgba(255, 255, 255, 0.05)' },
+                horzLines: { color: 'rgba(255, 255, 255, 0.05)' },
+            },
+            crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+            rightPriceScale: { borderColor: 'rgba(255, 255, 255, 0.1)' },
+            timeScale: { borderColor: 'rgba(255, 255, 255, 0.1)', timeVisible: true },
+        });
+        
+        krCandleSeries = krChart.addCandlestickSeries({
+            upColor: '#30d158',
+            downColor: '#ff453a',
+            borderDownColor: '#ff453a',
+            borderUpColor: '#30d158',
+            wickDownColor: '#ff453a',
+            wickUpColor: '#30d158',
+        });
+        
+        const candleData = data.data.map(c => ({
+            time: c.date,
+            open: c.open,
+            high: c.high,
+            low: c.low,
+            close: c.close,
+        }));
+        
+        krCandleSeries.setData(candleData);
+        krChart.timeScale().fitContent();
+        
+        if (sig.contraction_ratio) {
+            document.getElementById('kr-vcp-ratio').textContent = sig.contraction_ratio.toFixed(2);
+        }
+        
+    } catch (e) {
+        console.error('Chart load error:', e);
+        container.innerHTML = '<div class="text-red-400 text-xs flex items-center justify-center h-full">차트 로드 실패</div>';
+    }
+}
+
+function changeKrChartPeriod(period) {
+    krChartPeriod = period;
+    
+    document.querySelectorAll('#kr-chart-period-btns button').forEach(btn => {
+        if (btn.dataset.period === period) {
+            btn.classList.add('bg-rose-600', 'text-white');
+            btn.classList.remove('text-gray-400');
+        } else {
+            btn.classList.remove('bg-rose-600', 'text-white');
+            btn.classList.add('text-gray-400');
+        }
+    });
+    
+    if (currentKrChartPick) {
+        loadKrStockChart(currentKrChartPick, 0);
+    }
+}
+
+function loadKrAISummary(ticker) {
+    const summaryEl = document.getElementById('kr-ai-summary');
+    if (!summaryEl) return;
+    
+    if (!krAiAnalysisData || !krAiAnalysisData.signals) {
+        summaryEl.innerHTML = '<div class="text-gray-500">AI 분석 데이터를 기다리는 중...</div>';
+        return;
+    }
+    
+    const sig = krAiAnalysisData.signals.find(s => s.ticker === ticker);
+    if (!sig) {
+        summaryEl.innerHTML = '<div class="text-gray-500">해당 종목의 AI 분석이 없습니다.</div>';
+        return;
+    }
+    
+    const gpt = sig.gpt_recommendation || {};
+    const gemini = sig.gemini_recommendation || {};
+    const news = sig.news || [];
+    
+    summaryEl.innerHTML = `
+        <div class="space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-black/30 rounded-xl p-3">
+                    <div class="text-xs font-bold text-green-400 mb-2">🤖 GPT-4o</div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="px-2 py-1 rounded text-xs font-bold ${gpt.action === 'BUY' ? 'bg-green-500/20 text-green-400' : gpt.action === 'SELL' ? 'bg-red-500/20 text-red-400' : 'bg-yellow-500/20 text-yellow-400'}">
+                            ${gpt.action || 'N/A'}
+                        </span>
+                        <span class="text-xs text-gray-400">${gpt.confidence || 0}%</span>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed">${gpt.reason || '분석 없음'}</p>
+                </div>
+                <div class="bg-black/30 rounded-xl p-3">
+                    <div class="text-xs font-bold text-blue-400 mb-2">✨ Gemini</div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="px-2 py-1 rounded text-xs font-bold ${gemini.action === 'BUY' ? 'bg-green-500/20 text-green-400' : gemini.action === 'SELL' ? 'bg-red-500/20 text-red-400' : 'bg-yellow-500/20 text-yellow-400'}">
+                            ${gemini.action || 'N/A'}
+                        </span>
+                        <span class="text-xs text-gray-400">${gemini.confidence || 0}%</span>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed">${gemini.reason || '분석 없음'}</p>
+                </div>
+            </div>
+            ${news.length > 0 ? `
+                <div>
+                    <div class="text-xs font-bold text-gray-400 mb-2">📰 관련 뉴스</div>
+                    <div class="space-y-2">
+                        ${news.slice(0, 3).map(n => `
+                            <div class="bg-black/30 rounded-lg p-2">
+                                <a href="${n.url || '#'}" target="_blank" class="text-xs text-blue-400 hover:underline">${n.title || '뉴스'}</a>
+                                <p class="text-[10px] text-gray-500 mt-1">${n.summary || ''}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            ` : ''}
+        </div>
+    `;
+}
+
+async function updateMarketGate() {
+    try {
+        const res = await fetch('/api/kr/market-gate');
+        const data = await res.json();
+        
+        if (data.error) {
+            console.log('Market gate error:', data.error);
+            return;
+        }
+        
+        const score = data.gate_score || 50;
+        const gate = data.status || 'YELLOW';
+        
+        const progressEl = document.getElementById('kr-gate-progress');
+        const scoreEl = document.getElementById('kr-gate-score-val');
+        const labelEl = document.getElementById('kr-gate-label');
+        
+        if (progressEl) {
+            const offset = 364.4 - (364.4 * score / 100);
+            progressEl.style.strokeDashoffset = offset;
+            
+            if (gate === 'GREEN') {
+                progressEl.classList.remove('text-rose-500', 'text-yellow-500');
+                progressEl.classList.add('text-green-500');
+            } else if (gate === 'RED') {
+                progressEl.classList.remove('text-green-500', 'text-yellow-500');
+                progressEl.classList.add('text-rose-500');
+            } else {
+                progressEl.classList.remove('text-green-500', 'text-rose-500');
+                progressEl.classList.add('text-yellow-500');
+            }
+        }
+        
+        if (scoreEl) scoreEl.textContent = score;
+        
+        if (labelEl) {
+            let labelText = 'Neutral';
+            let labelClass = 'text-yellow-400 border-yellow-500/30 bg-yellow-500/10';
+            
+            if (gate === 'GREEN') {
+                labelText = 'Bullish';
+                labelClass = 'text-green-400 border-green-500/30 bg-green-500/10';
+            } else if (gate === 'RED') {
+                labelText = 'Bearish';
+                labelClass = 'text-red-400 border-red-500/30 bg-red-500/10';
+            }
+            
+            labelEl.textContent = labelText;
+            labelEl.className = `mt-4 px-4 py-1 rounded-full border text-xs font-bold ${labelClass}`;
+        }
+        
+        // Update market indices
+        const indicesContainer = document.getElementById('kr-market-indices-container');
+        if (indicesContainer && data.kospi) {
+            indicesContainer.innerHTML = `
+                <div class="p-4 rounded-2xl bg-[#1c1c1e] border border-white/10">
+                    <div class="text-xs text-gray-500 mb-1">KOSPI</div>
+                    <div class="text-xl font-bold text-white">${data.kospi.value ? data.kospi.value.toLocaleString() : '--'}</div>
+                    <div class="text-xs ${data.kospi.change_pct >= 0 ? 'text-green-400' : 'text-red-400'}">
+                        ${data.kospi.change_pct >= 0 ? '+' : ''}${data.kospi.change_pct || 0}%
+                    </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#1c1c1e] border border-white/10">
+                    <div class="text-xs text-gray-500 mb-1">KOSDAQ</div>
+                    <div class="text-xl font-bold text-white">${data.kosdaq && data.kosdaq.value ? data.kosdaq.value.toLocaleString() : '--'}</div>
+                    <div class="text-xs ${data.kosdaq && data.kosdaq.change_pct >= 0 ? 'text-green-400' : 'text-red-400'}">
+                        ${data.kosdaq ? (data.kosdaq.change_pct >= 0 ? '+' : '') + (data.kosdaq.change_pct || 0) + '%' : '--'}
+                    </div>
+                </div>
+            `;
+        }
+        
+    } catch (e) {
+        console.error('Market gate update failed:', e);
+    }
+}
+
+function closeKrAiDetailModal() {
+    document.getElementById('kr-ai-detail-modal').classList.add('hidden');
+}
+
+// ============================================================================
+// History Dropdown Functions
+// ============================================================================
+async function loadKrHistoryDates() {
+    try {
+        const res = await fetch('/api/kr/ai-history-dates');
+        const data = await res.json();
+        
+        const dropdown = document.getElementById('kr-signals-history-dropdown');
+        if (dropdown && data.dates) {
+            dropdown.innerHTML = data.dates.map(date => `
+                <button onclick="loadKrSignalsHistory('${date}')" 
+                        class="w-full px-3 py-2 text-left text-xs hover:bg-white/10 ${date === selectedDate ? 'bg-white/5 text-rose-400' : 'text-gray-400'}">
+                    ${date}
+                </button>
+            `).join('');
+        }
+    } catch (e) {
+        console.error('History dates load failed:', e);
+    }
+}
+
+function toggleKrSignalsHistoryDropdown() {
+    const dropdown = document.getElementById('kr-signals-history-dropdown');
+    if (dropdown) {
+        dropdown.classList.toggle('hidden');
+        if (!dropdown.classList.contains('hidden')) {
+            loadKrHistoryDates();
+        }
+    }
+}
+
+async function loadKrSignalsHistory(date) {
+    selectedDate = date;
+    document.getElementById('kr-signals-selected-date').textContent = date;
+    document.getElementById('kr-signals-history-dropdown').classList.add('hidden');
+    document.getElementById('kr-signals-title').textContent = `VCP Signals (${date})`;
+    
+    const tableBody = document.getElementById('kr-dashboard-signal-list');
+    tableBody.innerHTML = '<tr><td colspan="11" class="p-6 text-center text-gray-500"><i class="fas fa-spinner fa-spin mr-2"></i>히스토리 로딩 중...</td></tr>';
+    
+    try {
+        const res = await fetch(`/api/kr/ai-history/${date}`);
+        const data = await res.json();
+        
+        if (data.error) {
+            tableBody.innerHTML = `<tr><td colspan="11" class="p-6 text-center text-red-400">${data.error}</td></tr>`;
+            return;
+        }
+        
+        krAiAnalysisData = data;
+        const signals = data.signals || [];
+        
+        if (signals.length === 0) {
+            tableBody.innerHTML = '<tr><td colspan="11" class="p-6 text-center text-gray-500">해당 날짜의 시그널이 없습니다.</td></tr>';
+            return;
+        }
+        
+        function actionBadge(rec) {
+            if (!rec || !rec.action) return '<span class="text-gray-500 text-[10px]">-</span>';
+            const action = rec.action.toUpperCase();
+            let bgClass = 'bg-yellow-500/20', textClass = 'text-yellow-400', icon = '■';
+            if (action === 'BUY') { bgClass = 'bg-green-500/20'; textClass = 'text-green-400'; icon = '▲'; }
+            else if (action === 'SELL') { bgClass = 'bg-red-500/20'; textClass = 'text-red-400'; icon = '▼'; }
+            const label = action === 'BUY' ? '매수' : action === 'SELL' ? '매도' : '관망';
+            return `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${bgClass} ${textClass} border border-current/30">${icon} ${label}</span>`;
+        }
+        
+        tableBody.innerHTML = signals.map((sig, idx) => `
+            <tr class="hover:bg-white/5 transition-colors cursor-pointer" 
+                onclick='loadKrStockChart(${JSON.stringify(sig).replace(/'/g, "&#39;")}, ${idx})'>
+                <td class="p-3">
+                    <div class="flex items-center gap-2">
+                        <span class="text-white font-bold">${sig.ticker}</span>
+                    </div>
+                    <span class="text-xs text-gray-500">${sig.name || ''}</span>
+                </td>
+                <td class="p-3 text-gray-400 text-xs">${date}</td>
+                <td class="p-3 text-right font-mono text-xs ${sig.foreign_5d > 0 ? 'text-green-400' : 'text-red-400'}">${sig.foreign_5d ? sig.foreign_5d.toLocaleString() : '-'}</td>
+                <td class="p-3 text-right font-mono text-xs ${sig.inst_5d > 0 ? 'text-green-400' : 'text-red-400'}">${sig.inst_5d ? sig.inst_5d.toLocaleString() : '-'}</td>
+                <td class="p-3 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30">${sig.score || '-'}</span></td>
+                <td class="p-3 text-center font-mono text-xs ${sig.contraction_ratio && sig.contraction_ratio <= 0.6 ? 'text-emerald-400' : 'text-purple-400'}">${sig.contraction_ratio ? sig.contraction_ratio.toFixed(2) : '-'}</td>
+                <td class="p-3 text-right font-mono text-xs text-gray-400">₩${sig.entry_price ? sig.entry_price.toLocaleString() : '-'}</td>
+                <td class="p-3 text-right font-mono text-xs text-white">₩${sig.current_price ? sig.current_price.toLocaleString() : '-'}</td>
+                <td class="p-3 text-right font-mono text-xs font-bold ${sig.return_pct >= 0 ? 'text-green-400' : 'text-red-400'}">${sig.return_pct !== undefined ? (sig.return_pct >= 0 ? '+' : '') + sig.return_pct.toFixed(1) + '%' : '-'}</td>
+                <td class="p-3 text-center">${actionBadge(sig.gpt_recommendation)}</td>
+                <td class="p-3 text-center">${actionBadge(sig.gemini_recommendation)}</td>
+            </tr>
+        `).join('');
+        
+    } catch (e) {
+        console.error('History load failed:', e);
+        tableBody.innerHTML = '<tr><td colspan="11" class="p-6 text-center text-red-400">히스토리 로드 실패</td></tr>';
+    }
+}
+
+function loadLatestKrSignals() {
+    selectedDate = null;
+    document.getElementById('kr-signals-selected-date').textContent = '과거';
+    document.getElementById('kr-signals-title').textContent = 'Live VCP Signals';
+    fetchKrSignalsForDashboard();
+}
+
+// ============================================================================
+// Helper Functions
+// ============================================================================
+function formatNumber(num, precision = 2) {
+    if (num === null || num === undefined) return '-';
+    return num.toLocaleString('ko-KR', { maximumFractionDigits: precision });
+}
+
+function formatPercent(num, showSign = true) {
+    if (num === null || num === undefined) return '-';
+    const sign = showSign && num >= 0 ? '+' : '';
+    return `${sign}${num.toFixed(2)}%`;
+}
+
+function formatCurrency(num, symbol = '₩') {
+    if (num === null || num === undefined) return '-';
+    return `${symbol}${num.toLocaleString()}`;
+}
+
+function getReturnColor(returnPct) {
+    if (returnPct >= 0) return 'text-green-400';
+    return 'text-red-400';
+}
+
+function getGateColor(gate) {
+    if (gate === 'GREEN') return 'text-green-400';
+    if (gate === 'RED') return 'text-red-400';
+    return 'text-yellow-400';
+}
+
+// Global variable for history selection
+let selectedDate = null;
+
+// ============================================================================
+// Initialization
+// ============================================================================
+document.addEventListener('DOMContentLoaded', function() {
+    loadSummaryData();
+    
+    // Update time
+    function updateTime() {
+        const timeEl = document.getElementById('header-time');
+        if (timeEl) {
+            timeEl.textContent = new Date().toLocaleTimeString('ko-KR');
+        }
+    }
+    updateTime();
+    setInterval(updateTime, 1000);
+});
+
+// Resize handler
+window.addEventListener('resize', function() {
+    if (krChart) {
+        const container = document.getElementById('kr-stock-chart');
+        if (container) {
+            krChart.resize(container.clientWidth, 300);
+        }
+    }
+});
+</script>
+
+</body>
+</html>

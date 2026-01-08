@@ -1,0 +1,280 @@
+{
+  "date": "2026-01-08",
+  "market_indices": {
+    "kospi": {
+      "value": 4550.03,
+      "change_pct": -0.02
+    },
+    "kosdaq": {
+      "value": 945.04,
+      "change_pct": -0.25
+    }
+  },
+  "signals": [
+    {
+      "ticker": "900260",
+      "name": "로스웰",
+      "market": "KOSDAQ",
+      "score": 25.0,
+      "contraction_ratio": 0.03,
+      "foreign_5d": 0,
+      "inst_5d": 0,
+      "entry_price": 1559,
+      "final_score": 49.2,
+      "fundamentals": {
+        "per": "N/A",
+        "pbr": "N/A",
+        "roe": "N/A",
+        "eps": "N/A",
+        "bps": "N/A",
+        "div_yield": "N/A",
+        "marcap": "N/A"
+      },
+      "current_price": 1559,
+      "gpt_recommendation": {
+        "action": "HOLD",
+        "confidence": 60,
+        "reason": "VCP Score는 양호하지만 외국인 및 기관의 수급이 없어 관망을 추천합니다."
+      },
+      "gemini_recommendation": {
+        "action": "HOLD",
+        "confidence": 60,
+        "reason": "최근 실적 부진 지속 및 뚜렷한 반등 모멘텀 부재, 하지만 낮은 밸류에이션과 중국 경제 회복 기대감 존재"
+      },
+      "news": [],
+      "return_pct": 0.0
+    },
+    {
+      "ticker": "031440",
+      "name": "신세계푸드",
+      "market": "KOSPI",
+      "score": 25.0,
+      "contraction_ratio": 0.14,
+      "foreign_5d": 0,
+      "inst_5d": 0,
+      "entry_price": 46550,
+      "final_score": 45.8,
+      "fundamentals": {
+        "per": "N/A",
+        "pbr": "N/A",
+        "roe": "N/A",
+        "eps": "N/A",
+        "bps": "N/A",
+        "div_yield": "N/A",
+        "marcap": "N/A"
+      },
+      "current_price": 46500,
+      "gpt_recommendation": {
+        "action": "HOLD",
+        "confidence": 60,
+        "reason": "VCP Score가 높지만 외국인 및 기관 수급이 없어 추가적인 시장 관심이 필요함"
+      },
+      "gemini_recommendation": {
+        "action": "HOLD",
+        "confidence": 70,
+        "reason": "1분기 실적 부진 예상되나, 장기적인 외식 시장 성장과 프리미엄 식품 수요 증가 수혜 기대. Valuation 매력도 제한적."
+      },
+      "news": [],
+      "return_pct": -0.11
+    },
+    {
+      "ticker": "080420",
+      "name": "모다이노칩",
+      "market": "KOSDAQ",
+      "score": 25.0,
+      "contraction_ratio": 0.24,
+      "foreign_5d": 0,
+      "inst_5d": 0,
+      "entry_price": 2150,
+      "final_score": 42.8,
+      "fundamentals": {
+        "per": "N/A",
+        "pbr": "N/A",
+        "roe": "N/A",
+        "eps": "N/A",
+        "bps": "N/A",
+        "div_yield": "N/A",
+        "marcap": "N/A"
+      },
+      "current_price": 2160,
+      "gpt_recommendation": {
+        "action": "HOLD",
+        "confidence": 60,
+        "reason": "VCP Score는 양호하지만 외국인 및 기관 수급이 없어 신중한 접근이 필요함"
+      },
+      "gemini_recommendation": {
+        "action": "HOLD",
+        "confidence": 65,
+        "reason": "최근 실적 부진 및 메모리 업황 불확실성 지속, 다만 SiC 전력반도체 성장 잠재력 및 HBM 관련 투자 확대 기대감 존재."
+      },
+      "news": [],
+      "return_pct": 0.47
+    },
+    {
+      "ticker": "000220",
+      "name": "유유제약",
+      "market": "KOSPI",
+      "score": 22.0,
+      "contraction_ratio": 0.35,
+      "foreign_5d": 0,
+      "inst_5d": 0,
+      "entry_price": 4565,
+      "final_score": 38.4,
+      "fundamentals": {
+        "per": "N/A",
+        "pbr": "N/A",
+        "roe": "N/A",
+        "eps": "N/A",
+        "bps": "N/A",
+        "div_yield": "N/A",
+        "marcap": "N/A"
+      },
+      "current_price": 4560,
+      "gpt_recommendation": {
+        "action": "HOLD",
+        "confidence": 60,
+        "reason": "VCP Score는 긍정적이지만 외국인 및 기관 수급이 없어 관망이 필요합니다."
+      },
+      "gemini_recommendation": {
+        "action": "HOLD",
+        "confidence": 60,
+        "reason": "최근 실적 부진과 경쟁 심화에도 불구하고, 뇌기능개선제 '브레인액트' 등 ETC 사업부문의 성장 가능성이 존재하며, 자사주 매입 등 주주가치 제고 노력이 긍정적이나, 단기적 모멘텀 부족으로 관망 필요"
+      },
+      "news": [],
+      "return_pct": -0.11
+    },
+    {
+      "ticker": "417310",
+      "name": "코람코더원리츠",
+      "market": "KOSPI",
+      "score": 22.0,
+      "contraction_ratio": 0.37,
+      "foreign_5d": 0,
+      "inst_5d": 0,
+      "entry_price": 8690,
+      "final_score": 37.7,
+      "fundamentals": {
+        "per": "N/A",
+        "pbr": "N/A",
+        "roe": "N/A",
+        "eps": "N/A",
+        "bps": "N/A",
+        "div_yield": "N/A",
+        "marcap": "N/A"
+      },
+      "current_price": 8670,
+      "gpt_recommendation": {
+        "action": "HOLD",
+        "confidence": 60,
+        "reason": "VCP Score는 양호하지만 외국인 및 기관 수급이 없어 관망이 필요함"
+      },
+      "gemini_recommendation": {
+        "action": "HOLD",
+        "confidence": 70,
+        "reason": "안정적인 배당 수익률을 유지하고 있으나, 금리 인상 및 부동산 시장 불확실성 확대로 인해 적극적인 매수보다는 보유 전략이 적절하다고 판단됨."
+      },
+      "news": [],
+      "return_pct": -0.23
+    },
+    {
+      "ticker": "019010",
+      "name": "베뉴지",
+      "market": "KOSDAQ",
+      "score": 22.0,
+      "contraction_ratio": 0.44,
+      "foreign_5d": 0,
+      "inst_5d": 0,
+      "entry_price": 2800,
+      "final_score": 35.7,
+      "fundamentals": {
+        "per": "N/A",
+        "pbr": "N/A",
+        "roe": "N/A",
+        "eps": "N/A",
+        "bps": "N/A",
+        "div_yield": "N/A",
+        "marcap": "N/A"
+      },
+      "current_price": 2805,
+      "gpt_recommendation": {
+        "action": "HOLD",
+        "confidence": 60,
+        "reason": "VCP Score는 양호하지만 외국인 및 기관 수급이 없어 관망이 필요합니다."
+      },
+      "gemini_recommendation": {
+        "action": "HOLD",
+        "confidence": 60,
+        "reason": "최근 실적 부진에도 불구하고 엔터테인먼트 사업 확장 및 신규 콘텐츠 투자에 대한 기대감이 존재하나, 가시적인 성과 확인 필요"
+      },
+      "news": [],
+      "return_pct": 0.18
+    },
+    {
+      "ticker": "032790",
+      "name": "엠젠솔루션",
+      "market": "KOSDAQ",
+      "score": 22.0,
+      "contraction_ratio": 0.46,
+      "foreign_5d": 0,
+      "inst_5d": 0,
+      "entry_price": 1135,
+      "final_score": 34.9,
+      "fundamentals": {
+        "per": "N/A",
+        "pbr": "N/A",
+        "roe": "N/A",
+        "eps": "N/A",
+        "bps": "N/A",
+        "div_yield": "N/A",
+        "marcap": "N/A"
+      },
+      "current_price": 1116,
+      "gpt_recommendation": {
+        "action": "HOLD",
+        "confidence": 60,
+        "reason": "VCP Score가 낮지 않지만 외국인 및 기관 수급이 없어 관망이 필요합니다."
+      },
+      "gemini_recommendation": {
+        "action": "HOLD",
+        "confidence": 60,
+        "reason": "최근 실적 부진과 불확실한 시장 상황을 고려, 추가적인 긍정적 모멘텀 확인 후 투자 결정 필요"
+      },
+      "news": [],
+      "return_pct": -1.67
+    },
+    {
+      "ticker": "013700",
+      "name": "까뮤이앤씨",
+      "market": "KOSPI",
+      "score": 22.0,
+      "contraction_ratio": 0.49,
+      "foreign_5d": 0,
+      "inst_5d": 0,
+      "entry_price": 1188,
+      "final_score": 34.2,
+      "fundamentals": {
+        "per": "N/A",
+        "pbr": "N/A",
+        "roe": "N/A",
+        "eps": "N/A",
+        "bps": "N/A",
+        "div_yield": "N/A",
+        "marcap": "N/A"
+      },
+      "current_price": 1195,
+      "gpt_recommendation": {
+        "action": "HOLD",
+        "confidence": 60,
+        "reason": "외국인 및 기관 수급이 없고, 최근 뉴스가 없어 추가적인 정보가 부족하여 관망이 적절함"
+      },
+      "gemini_recommendation": {
+        "action": "HOLD",
+        "confidence": 65,
+        "reason": "최근 주가 급등에 따른 단기 조정 가능성 존재하나, 리모델링 시장 성장 및 수주 잔고 증가 추세는 긍정적."
+      },
+      "news": [],
+      "return_pct": 0.59
+    }
+  ],
+  "signal_date": "2026-01-08"
+}

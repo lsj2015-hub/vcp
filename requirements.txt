@@ -1,0 +1,24 @@
+# Web Framework
+flask
+gunicorn
+
+# Data & Finance
+yfinance
+pandas
+numpy
+pykrx
+
+# AI/LLM
+google-generativeai
+openai
+
+# Utilities
+requests
+tqdm
+python-dotenv
+beautifulsoup4
+lxml
+
+# Visualization
+plotly
+finance-datareader
